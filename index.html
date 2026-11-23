@@ -35,21 +35,30 @@ header{padding:1.1rem 0}
 .hero .ort{margin-top:1.8rem;display:inline-block;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);font-weight:700}
 
 /* Mini-Demo */
-.demo{background:var(--paper);border-radius:1rem;padding:1.4rem;max-width:26rem;margin-top:2.4rem;box-shadow:0 12px 40px rgba(0,0,0,.35)}
-.demo .label{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);font-weight:700;margin-bottom:.8rem}
-.bubble{border-radius:1rem;padding:.65rem 1rem;font-size:.95rem;max-width:88%}
+.demo{background:var(--paper);border-radius:.9rem;padding:1rem;max-width:21rem;margin-top:2rem;box-shadow:0 10px 32px rgba(0,0,0,.35)}
+.demo .label{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);font-weight:700;margin-bottom:.6rem}
+.bubble{border-radius:.9rem;padding:.45rem .8rem;font-size:.85rem;max-width:90%;line-height:1.45}
 .bubble.user{background:var(--tint);color:var(--ink);margin-left:auto;border-bottom-right-radius:.25rem}
-.bubble.bot{background:var(--deep);color:var(--paper);margin-top:.6rem;border-bottom-left-radius:.25rem;opacity:0;transform:translateY(4px);transition:opacity .4s,transform .4s}
-.bubble.bot.show{opacity:1;transform:none}
-.tank{margin:1rem 0;background:linear-gradient(180deg,#0E4A54,#0A3D45);border-radius:.6rem;height:5.2rem;position:relative;overflow:hidden;transition:background .5s}
+.bubble.bot{background:var(--deep);color:var(--paper);margin-top:.45rem;border-bottom-left-radius:.25rem}
+.bubble + .bubble.user{margin-top:.45rem}
+.schritt{display:none}
+.schritt.show{display:block;animation:rein .4s ease-out}
+@keyframes rein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.zeile{display:flex;align-items:center;gap:.6rem;margin:.7rem 0}
+.zeile .tank{flex:1;margin:0}
+.messer{flex:0 0 5.2rem;height:3.6rem;border-radius:.6rem;background:var(--tint);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--gray);transition:background .4s,color .4s}
+.messer .w{font-size:1.25rem;font-weight:800;line-height:1.1}
+.messer .u{font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.messer.on{background:var(--deep);color:var(--mint)}
+.tank{margin:1rem 0;background:linear-gradient(180deg,#0E4A54,#0A3D45);border-radius:.6rem;height:3.6rem;position:relative;overflow:hidden;transition:background .5s}
 .tank.on{background:linear-gradient(180deg,#0FA98F,#0B6E62)}
-.tank .lamp{position:absolute;top:.45rem;left:50%;transform:translateX(-50%);width:3.4rem;height:.55rem;border-radius:.3rem;background:#1E5A63;transition:background .4s,box-shadow .4s}
+.tank .lamp{position:absolute;top:.35rem;left:50%;transform:translateX(-50%);width:3rem;height:.45rem;border-radius:.3rem;background:#1E5A63;transition:background .4s,box-shadow .4s}
 .tank.on .lamp{background:#FFF6C9;box-shadow:0 0 18px 6px rgba(255,246,201,.55)}
-.tank .fish{position:absolute;bottom:1rem;left:12%;font-size:1.3rem;filter:grayscale(1) brightness(.7);transition:filter .5s}
-.tank .fish.f2{left:55%;bottom:1.9rem;font-size:1rem}
-.tank .fish.f3{left:78%;bottom:.8rem;font-size:1.1rem}
+.tank .fish{position:absolute;bottom:.6rem;left:12%;font-size:1.05rem;filter:grayscale(1) brightness(.7);transition:filter .5s}
+.tank .fish.f2{left:52%;bottom:1.3rem;font-size:.85rem}
+.tank .fish.f3{left:76%;bottom:.5rem;font-size:.95rem}
 .tank.on .fish{filter:none}
-.demo button{width:100%;border:none;background:var(--mint);color:var(--deep);font-weight:800;font-size:1rem;padding:.75rem;border-radius:.6rem;cursor:pointer}
+.demo button{width:100%;border:none;background:var(--mint);color:var(--deep);font-weight:800;font-size:.9rem;padding:.6rem;border-radius:.55rem;cursor:pointer;margin-top:.7rem}
 .demo button:hover{background:#03D6AA}
 .demo button[disabled]{background:#B9C7C5;cursor:default}
 
@@ -121,13 +130,22 @@ footer .platzhalter{color:var(--mint)}
 
     <div class="demo" aria-label="Kleine Demonstration">
       <div class="label">Probieren Sie es aus</div>
-      <div class="bubble user">„Schalte das Aquarienlicht ein."</div>
-      <div class="tank" id="tank" role="img" aria-label="Stilisiertes Aquarium, Licht ist aus">
-        <div class="lamp"></div>
-        <span class="fish">🐟</span><span class="fish f2">🐠</span><span class="fish f3">🐟</span>
+      <div class="zeile">
+        <div class="tank" id="tank" role="img" aria-label="Stilisiertes Aquarium, Licht ist aus">
+          <div class="lamp"></div>
+          <span class="fish">🐟</span><span class="fish f2">🐠</span><span class="fish f3">🐟</span>
+        </div>
+        <div class="messer" id="messer" aria-live="polite"><span class="w" id="watt">–</span><span class="u">Watt</span></div>
       </div>
-      <div class="bubble bot" id="antwort">Erledigt — das Licht ist an. Genau so steuert unser Assistent zu Hause echte Geräte.</div>
-      <button id="knopf" type="button" onclick="lichtAn()">Licht einschalten</button>
+      <div class="bubble user">„Schalte das Aquarienlicht ein."</div>
+      <div class="schritt" id="s1">
+        <div class="bubble bot">Erledigt — das Licht ist an.</div>
+        <div class="bubble user">„Wie viel Strom zieht das Aquarium gerade?"</div>
+      </div>
+      <div class="schritt" id="s2">
+        <div class="bubble bot">Laut Messsteckdose gerade 38 Watt — davon etwa 24 W fürs Licht, der Rest für Filter und Heizung.</div>
+      </div>
+      <button id="knopf" type="button" onclick="weiter()">Licht einschalten</button>
     </div>
   </div>
 </div>
@@ -146,7 +164,7 @@ footer .platzhalter{color:var(--mint)}
       <li class="pause"><span class="tag">Juni – Aug.</span><span class="dat">Sommerpause</span><span class="jahr">2027</span></li>
     </ul>
     <p class="ortzeit"><strong>Ort:</strong> Digitales Innovationszentrum (DIZ) der WITENO, Technologiezentrum Vorpommern, Brandteichstraße 20, 17489 Greifswald — Parkdeck geöffnet.</p>
-    <p class="muted" style="margin-top:.4rem;font-size:.9rem">Thema und Anmeldung zu jedem Treffen finden Sie im Veranstaltungskalender der WITENO unter „Aktuelle Veranstaltungen" — oder Sie <a href="mailto:openclaw.demo@icloud.com?subject=Begreifswald%20—%20Interesse">schreiben uns kurz</a>, dann sagen wir Ihnen vorher Bescheid.</p>
+    <p class="muted" style="margin-top:.4rem;font-size:.9rem">Thema und Anmeldung zu jedem Treffen finden Sie im Veranstaltungskalender der WITENO unter „Aktuelle Veranstaltungen" — oder Sie <a href="mailto:kontakt@begreifswald.de?subject=Begreifswald%20—%20Interesse">schreiben uns kurz</a>, dann sagen wir Ihnen vorher Bescheid.</p>
     <a class="witeno" href="https://www.witeno.de/wilkommen/aktuell/#Aktuell_Events" rel="noopener">Zum WITENO-Veranstaltungskalender</a>
   </div>
 </section>
@@ -233,7 +251,7 @@ footer .platzhalter{color:var(--mint)}
   <h2>Lust, dabei zu sein?</h2>
   <p>Wir bauen gerade eine Gruppe von Interessierten in Greifswald und Umgebung auf — zum Austauschen, Zuschauen und Selbermachen. Keine Vorkenntnisse nötig, nur Neugier.</p>
   <p style="margin-top:.8rem"><strong>Begreifswald ist ein ehrenamtliches, nicht-kommerzielles Projekt.</strong> Wir verkaufen nichts — es geht ums Verstehen, Ausprobieren und Weitergeben.</p>
-  <a class="mail" href="mailto:openclaw.demo@icloud.com?subject=Begreifswald%20—%20Interesse">Schreiben Sie uns</a>
+  <a class="mail" href="mailto:kontakt@begreifswald.de?subject=Begreifswald%20—%20Interesse">Schreiben Sie uns</a>
   <p class="muted" style="margin-top:.8rem;font-size:.9rem">Alle Termine finden Sie <a href="#termine">oben auf dieser Seite</a>.</p>
 </section>
 
@@ -245,7 +263,7 @@ footer .platzhalter{color:var(--mint)}
       <span class="platzhalter">Jörg Boese</span><br>
       <span class="platzhalter">Loitzer Straße 10b</span><br>
       <span class="platzhalter">17489 Greifswald</span><br>
-      E-Mail: openclaw.demo@icloud.com</p>
+      E-Mail: kontakt@begreifswald.de</p>
     </div>
     <div style="max-width:34rem">
       <h3>Datenschutz</h3>
@@ -255,12 +273,22 @@ footer .platzhalter{color:var(--mint)}
 </footer>
 
 <script>
-function lichtAn(){
-  document.getElementById('tank').classList.add('on');
-  document.getElementById('tank').setAttribute('aria-label','Stilisiertes Aquarium, Licht ist an');
-  document.getElementById('antwort').classList.add('show');
+var demoSchritt=0;
+function weiter(){
   var k=document.getElementById('knopf');
-  k.disabled=true; k.textContent='Licht ist an ✓';
+  if(demoSchritt===0){
+    var t=document.getElementById('tank');
+    t.classList.add('on'); t.setAttribute('aria-label','Stilisiertes Aquarium, Licht ist an');
+    document.getElementById('s1').classList.add('show');
+    k.textContent='Stromverbrauch abfragen';
+    demoSchritt=1;
+  } else if(demoSchritt===1){
+    document.getElementById('s2').classList.add('show');
+    document.getElementById('messer').classList.add('on');
+    document.getElementById('watt').textContent='38';
+    k.disabled=true; k.textContent='Beides erledigt ✓';
+    demoSchritt=2;
+  }
 }
 /* Termine: vergangene ausgrauen, nächsten hervorheben */
 (function(){
